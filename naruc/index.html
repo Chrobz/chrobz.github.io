@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centrum Náruč – Rozcestník služeb pro duševní zdraví</title>
+
+  <!-- Google Fonts s plnou českou diakritikou (latin-ext) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF6E7',
+            creamDark: '#F4E9D2',
+            tealBrand: '#72D6CE',
+            tealHover: '#5BC4BC',
+            tealLight: '#E6F8F6',
+            amberBrand: '#FBB928',
+            amberHover: '#EAA716',
+            amberLight: '#FEF3D6',
+            ink: '#1E2422',
+            inkMuted: '#4A5552',
+            borderWarm: '#EAE1CE',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FDF6E7;
+      --teal: #72D6CE;
+      --teal-hover: #5BC4BC;
+      --teal-light: #E6F8F6;
+      --amber: #FBB928;
+      --amber-hover: #EAA716;
+      --amber-light: #FEF3D6;
+      --ink: #1E2422;
+      --ink-muted: #4A5552;
+      --border-warm: #EAE1CE;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Přístupný focus stav */
+    :focus-visible {
+      outline: 3px solid #1E2422;
+      outline-offset: 2px;
+    }
+
+    /* Plynulý přechod mezi stránkami */
+    .page-view {
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dechové cvičení 4-4-4 */
+    .breath-circle {
+      transition: transform 4s ease-in-out, background-color 1s ease;
+    }
+    .breath-inhale {
+      transform: scale(1.42);
+      background-color: #72D6CE;
+    }
+    .breath-hold {
+      transform: scale(1.42);
+      background-color: #5BC4BC;
+    }
+    .breath-exhale {
+      transform: scale(0.92);
+      background-color: #B4EAE5;
+    }
+
+    /* Scrollbar pro chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background-color: #EAE1CE;
+      border-radius: 9999px;
+    }
+
+    /* Plovoucí tlačítko chatbota */
+    .fab-chat {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .fab-chat:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Měkké karty bez tvrdých stínů */
+    .card-flat {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 24px;
+    }
+
+    .pill-btn {
+      border-radius: 9999px;
+      transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================= HLAVIČKA (STICKY TOP BAR) ========================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b border-borderWarm/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-4 py-3">
+      <!-- Logo Centrum Náruč -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="Centrum Náruč – domovská stránka">
+        <span class="w-9 h-9 rounded-full bg-tealBrand flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+          <span class="w-4 h-4 rounded-full bg-amberBrand block"></span>
+        </span>
+        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-ink">
+          CENTRUM NÁRUČ
+        </span>
+      </a>
+
+      <!-- Desktop navigace -->
+      <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium text-ink" aria-label="Hlavní navigace">
+        <a href="#kategorizace" class="hover:text-tealHover transition-colors">Oblasti pomoci</a>
+        <a href="#jak-to-funguje" class="hover:text-tealHover transition-colors" onclick="navigateToHomeSection('jak-to-funguje', event)">Jak to funguje</a>
+        <a href="#clanky" class="hover:text-tealHover transition-colors">Články a rady</a>
+        <a href="#najit-sluzbu" class="hover:text-tealHover transition-colors">Najít službu</a>
+        <a href="#krizove-linky" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-sm px-5 py-2.5 ml-1">
+          Krizová pomoc
+        </a>
+      </nav>
+
+      <!-- Mobilní ovládání -->
+      <div class="flex md:hidden items-center gap-2">
+        <a href="#krizove-linky" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-xs px-3.5 py-2">
+          Krizová pomoc
+        </a>
+        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-full bg-white border border-borderWarm flex items-center justify-center text-ink" aria-label="Otevřít menu" aria-expanded="false">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobilní dropdown menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-borderWarm px-4 pb-5 pt-3">
+      <nav class="flex flex-col gap-2 text-base font-medium" aria-label="Mobilní navigace">
+        <a href="#home" class="px-4 py-2.5 rounded-2xl hover:bg-amberLight transition-colors" onclick="closeMobileMenu()">Úvodní stránka</a>
+        <a href="#najit-sluzbu" class="px-4 py-2.5 rounded-2xl hover:bg-amberLight transition-colors" onclick="closeMobileMenu()">Najít službu</a>
+        <a href="#kategorizace" class="px-4 py-2.5 rounded-2xl hover:bg-amberLight transition-colors" onclick="closeMobileMenu()">Oblasti pomoci</a>
+        <a href="#pruvodce" class="px-4 py-2.5 rounded-2xl hover:bg-amberLight transition-colors" onclick="closeMobileMenu()">AI průvodce a kontaktní osoba</a>
+        <a href="#clanky" class="px-4 py-2.5 rounded-2xl hover:bg-amberLight transition-colors" onclick="closeMobileMenu()">Články a newsletter</a>
+        <a href="#krizove-linky" class="px-4 py-2.5 rounded-2xl bg-amberBrand font-heading font-bold text-center mt-1" onclick="closeMobileMenu()">Krizové linky (116 123, 116 111)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================= HLAVNÍ OBSAH (SPA ROUTER) ========================= -->
+  <main id="appRoot" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-20">
+    <!-- Obsah je vykreslován dynamicky pomocí JS podle hash routy -->
+  </main>
+
+  <!-- ========================= PATIČKA ========================= -->
+  <footer class="mt-auto px-4 sm:px-6 pb-6">
+    <div class="max-w-6xl mx-auto bg-tealBrand rounded-[28px] px-6 sm:px-10 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-amberBrand block"></span>
+          </span>
+          <span class="font-heading font-extrabold text-ink tracking-tight text-base">CENTRUM NÁRUČ</span>
+        </div>
+        <p class="text-xs text-ink/80 mt-2 max-w-xl leading-relaxed">
+          Poznámka k prototypu: státní a harmonizované krizové linky (116&nbsp;123, 116&nbsp;111, 112 a 155) jsou skutečné. Konkrétní organizace, jména pracovníků a kontakty v katalogu jsou ukázkovými daty pro účely tohoto návrhu.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 shrink-0">
+        <button type="button" onclick="openSitemapModal()" class="text-sm font-medium text-ink underline underline-offset-4 hover:opacity-75 text-left">
+          Mapa stránek (prototyp)
+        </button>
+        <span class="font-heading font-bold text-sm text-ink">Rozcestník pomoci pro každého</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================= PLOVOUCÍ TLAČÍTKO CHATBOTA ========================= -->
+  <a href="#pruvodce" id="fabChatBtn" class="fab-chat fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-30 w-16 h-16 rounded-full bg-amberBrand border-[3px] border-ink/15 flex items-center justify-center text-ink" aria-label="Otevřít AI průvodce nebo kontaktní osobu" title="Poradit se s AI průvodcem">
+    <span class="w-12 h-12 rounded-full border-2 border-ink flex items-center justify-center">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- ========================= MODÁL: MAPA STRÁNEK (PODLE LÍSTEČKŮ) ========================= -->
+  <div id="sitemapModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="sitemapTitle">
+    <div class="bg-cream border-2 border-borderWarm rounded-[28px] max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block bg-tealLight text-ink font-heading font-bold text-xs px-3 py-1 rounded-full mb-2">Architektura prototypu</span>
+          <h2 id="sitemapTitle" class="font-heading font-extrabold text-2xl text-ink">Mapa stránek podle lístečků</h2>
+          <p class="text-sm text-inkMuted mt-1">Kliknutím na libovolný lísteček přejdete přímo na danou obrazovku.</p>
+        </div>
+        <button type="button" onclick="closeSitemapModal()" class="w-10 h-10 rounded-full bg-white border border-borderWarm flex items-center justify-center hover:bg-amberLight" aria-label="Zavřít okno">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Horní 3 lístečky (hlavní tlačítka na úvodní stránce) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
+        <button onclick="gotoFromSitemap('#krizove-linky')" class="text-left p-5 rounded-[20px] bg-amberBrand hover:bg-amberHover transition-colors">
+          <div class="text-xs font-bold uppercase tracking-wider text-ink/70 mb-1">1. hlavní tlačítko</div>
+          <div class="font-heading font-extrabold text-lg text-ink">Potřebuji pomoct TEĎ</div>
+        </button>
+        <button onclick="gotoFromSitemap('#najit-sluzbu')" class="text-left p-5 rounded-[20px] bg-tealBrand hover:bg-tealHover transition-colors">
+          <div class="text-xs font-bold uppercase tracking-wider text-ink/70 mb-1">2. hlavní tlačítko</div>
+          <div class="font-heading font-extrabold text-lg text-ink">Chci nalézt službu, která mi sedne</div>
+        </button>
+        <button onclick="gotoFromSitemap('#clanky')" class="text-left p-5 rounded-[20px] bg-white border-2 border-borderWarm hover:border-tealBrand transition-colors">
+          <div class="text-xs font-bold uppercase tracking-wider text-inkMuted mb-1">3. hlavní tlačítko</div>
+          <div class="font-heading font-extrabold text-lg text-ink">Chci se informovat</div>
+        </button>
+      </div>
+
+      <!-- Větve / šipky -->
+      <div class="hidden md:grid grid-cols-3 text-center text-inkMuted text-xl font-bold mb-2">
+        <div>↓</div>
+        <div>↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+        <div>↓</div>
+      </div>
+
+      <!-- Střední vrstva stránek -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+        <button onclick="gotoFromSitemap('#krizove-linky')" class="text-left p-4 rounded-[18px] bg-amberLight border border-amberBrand hover:bg-amberBrand/30 transition-colors">
+          <div class="font-heading font-bold text-sm text-ink">Krizové linky</div>
+          <div class="text-xs text-inkMuted mt-1">116 123, 116 111, 112, 155 + dechové cvičení</div>
+        </button>
+        <button onclick="gotoFromSitemap('#kategorizace')" class="text-left p-4 rounded-[18px] bg-tealLight border border-tealBrand hover:bg-tealBrand/30 transition-colors">
+          <div class="font-heading font-bold text-sm text-ink">Kategorizace</div>
+          <div class="text-xs text-inkMuted mt-1">8 oblastí pomoci + „Něco jiného“</div>
+        </button>
+        <button onclick="gotoFromSitemap('#pruvodce')" class="text-left p-4 rounded-[18px] bg-amberLight border border-amberBrand hover:bg-amberBrand/30 transition-colors">
+          <div class="font-heading font-bold text-sm text-ink">Kontaktní osoba / AI chatbot</div>
+          <div class="text-xs text-inkMuted mt-1">Průvodce + živá koordinátorka</div>
+        </button>
+        <button onclick="gotoFromSitemap('#clanky')" class="text-left p-4 rounded-[18px] bg-white border border-borderWarm hover:border-tealBrand transition-colors">
+          <div class="font-heading font-bold text-sm text-ink">Články, newsletter</div>
+          <div class="text-xs text-inkMuted mt-1">6 textů s filtry a odběrem</div>
+        </button>
+      </div>
+
+      <!-- Spodní vrstva: výpis služeb + kontakt -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-2xl mx-auto">
+        <button onclick="gotoFromSitemap('#sluzby/uzkost')" class="text-left p-4 rounded-[18px] bg-white border-2 border-tealBrand hover:bg-tealLight transition-colors">
+          <div class="text-xs font-bold text-inkMuted mb-0.5">z Kategorizace ↓</div>
+          <div class="font-heading font-bold text-sm text-ink">Výpis služeb ve vybrané kategorii</div>
+        </button>
+        <button onclick="gotoFromSitemap('#kontakt')" class="text-left p-4 rounded-[18px] bg-white border-2 border-amberBrand hover:bg-amberLight transition-colors">
+          <div class="text-xs font-bold text-inkMuted mb-0.5">společný cíl obou větví ↓</div>
+          <div class="font-heading font-bold text-sm text-ink">Kontaktování služby</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= TOAST OZNÁMENÍ (MÍSTO ALERT) ========================= -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-sm font-medium px-5 py-3 rounded-full" role="status" aria-live="polite"></div>
+
+  <!-- ========================= APLIKAČNÍ LOGIKA & DATA ========================= -->
+  <script>
+    /* ------------------------------------------------------------
+       1. MINIMALISTICKÉ INLINE SVG IKONY (styl předlohy, tah 2px)
+       ------------------------------------------------------------ */
+    const ICONS = {
+      phone: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>`,
+      heart: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`,
+      compass: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>`,
+      book: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
+      users: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+      sun: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+      cloud: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>`,
+      shield: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
+      moon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
+      spark: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>`,
+      coin: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m-2.5-7.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.8-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>`,
+      plus: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8"/></svg>`,
+      chat: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"/></svg>`,
+      search: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>`,
+      copy: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
+      arrowRight: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>`,
+      smile: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 10h.01M15 10h.01M8 15c1.2 1.2 2.5 1.8 4 1.8s2.8-.6 4-1.8"/></svg>`,
+    };
+
+    /* ------------------------------------------------------------
+       2. DATA: KATEGORIE, UKÁZKOVÉ SLUŽBY, ČLÁNKY
+       ------------------------------------------------------------ */
+    const CATEGORIES = [
+      {
+        id: 'uzkost',
+        name: 'Úzkost, stres a vyhoření',
+        desc: 'Panika, neklid, přetížení',
+        icon: 'heart',
+        cardClass: 'bg-tealBrand hover:bg-tealHover',
+        keywords: ['úzkost', 'uzkost', 'stres', 'vyhoření', 'vyhoreni', 'panika', 'tlak', 'přetížení', 'strach', 'neklid', 'práce']
+      },
+      {
+        id: 'deprese',
+        name: 'Deprese a dlouhodobý smutek',
+        desc: 'Ztráta energie, apatie, beznaděj',
+        icon: 'cloud',
+        cardClass: 'bg-amberBrand hover:bg-amberHover',
+        keywords: ['deprese', 'smutek', 'smutný', 'energie', 'bezmoc', 'prázdno', 'apatie', 'beznaděj', 'unavený', 'vyčerpaný']
+      },
+      {
+        id: 'vztahy',
+        name: 'Rodinné a partnerské vztahy',
+        desc: 'Komunikace, konflikty, rodičovství',
+        icon: 'users',
+        cardClass: 'bg-white border-2 border-borderWarm hover:border-tealBrand',
+        keywords: ['vztah', 'partner', 'rozchod', 'rodina', 'manželství', 'hádka', 'rodičovství', 'komunikace', 'dítě']
+      },
+      {
+        id: 'deti',
+        name: 'Děti a dospívající',
+        desc: 'Školní stres, šikana, změny chování',
+        icon: 'smile',
+        cardClass: 'bg-amberBrand hover:bg-amberHover',
+        keywords: ['dítě', 'dite', 'děti', 'deti', 'dospívající', 'teenager', 'škola', 'skola', 'šikana', 'sikana', 'mládež', 'syn', 'dcera']
+      },
+      {
+        id: 'krize',
+        name: 'Krize, trauma a ztráta',
+        desc: 'Truchlení, náhlá změna, těžký zážitek',
+        icon: 'shield',
+        cardClass: 'bg-tealBrand hover:bg-tealHover',
+        keywords: ['krize', 'trauma', 'ztráta', 'ztrata', 'úmrtí', 'smrt', 'truchlení', 'šok', 'nehoda', 'násilí']
+      },
+      {
+        id: 'zavislosti',
+        name: 'Závislosti a návyky',
+        desc: 'Alkohol, látky, hazard, digitální svět',
+        icon: 'spark',
+        cardClass: 'bg-white border-2 border-borderWarm hover:border-amberBrand',
+        keywords: ['závislost', 'zavislost', 'alkohol', 'drogy', 'látky', 'hazard', 'gambling', 'mobil', 'hry', 'návyk']
+      },
+      {
+        id: 'spanek',
+        name: 'Spánek, jídlo a tělo',
+        desc: 'Nespavost, vztah k jídlu, psychosomatika',
+        icon: 'moon',
+        cardClass: 'bg-tealBrand hover:bg-tealHover',
+        keywords: ['spánek', 'spanek', 'nespavost', 'jídlo', 'jidlo', 'porucha příjmu', 'tělo', 'bolest', 'psychosomatika', 'hlava']
+      },
+      {
+        id: 'finance',
+        name: 'Práce, dluhy a finance',
+        desc: 'Ztráta práce, finanční stres, nejistota',
+        icon: 'coin',
+        cardClass: 'bg-amberBrand hover:bg-amberHover',
+        keywords: ['dluh', 'finance', 'peníze', 'penize', 'exekuce', 'práce', 'výpověď', 'nezaměstnanost', 'nejistota']
+      },
+    ];
+
+    const COORDINATOR = {
+      id: 'koordinator-klara',
+      name: 'Bc. Klára Novotná – Koordinátorka péče',
+      type: 'Kontaktní osoba',
+      categories: ['uzkost', 'deprese', 'vztahy', 'deti', 'krize', 'zavislosti', 'spanek', 'finance'],
+      forms: ['Telefonicky', 'Online', 'Osobně'],
+      payment: ['Zdarma'],
+      audience: ['Dospělí', 'Děti a mládež', 'Rodiny a páry', 'Senioři'],
+      wait: 'Odpověď do 1 pracovního dne',
+      hours: 'Po–Pá 9:00–17:00',
+      location: 'Celá ČR (telefon / online) i Praha',
+      phone: '+420 222 000 100',
+      email: 'klara.novotna@centrum-naruc.example',
+      desc: 'Nejdřív vás v klidu vyslechnu a společně vybereme službu, která vám sedne časem, cenou i zaměřením. Můžete zůstat i pod přezdívkou.'
+    };
+
+    const SERVICES = [
+      {
+        id: 'srv-1',
+        name: 'Poradna Klidný dech',
+        type: 'Psychologická poradna',
+        categories: ['uzkost', 'spanek'],
+        forms: ['Online', 'Osobně'],
+        payment: ['Na pojišťovnu', 'Samoplátce'],
+        audience: ['Dospělí'],
+        wait: 'Do 7 dnů',
+        hours: 'Po–Pá 8:00–18:00',
+        location: 'Praha 2 / Online',
+        phone: '+420 222 000 111',
+        email: 'recepce@klidnydech.example',
+        desc: 'Praktická podpora při úzkostech, panických atakách a dlouhodobém přetížení. Pracují s technikami pro zvládání stresu i lepším spánkem.'
+      },
+      {
+        id: 'srv-2',
+        name: 'Centrum Jistota',
+        type: 'Psychoterapie',
+        categories: ['uzkost', 'deprese', 'krize'],
+        forms: ['Osobně', 'Online'],
+        payment: ['Zdarma', 'Na pojišťovnu'],
+        audience: ['Dospělí', 'Senioři'],
+        wait: 'Do 14 dnů',
+        hours: 'Po–Čt 9:00–19:00',
+        location: 'Brno / Online',
+        phone: '+420 541 000 222',
+        email: 'kontakt@centrum-jistota.example',
+        desc: 'Dlouhodobá i krátkodobá psychoterapie pro lidi procházející depresí, vyčerpáním nebo náročnou životní změnou.'
+      },
+      {
+        id: 'srv-3',
+        name: 'Bezplatná linka Zastav se',
+        type: 'Krizové centrum',
+        categories: ['uzkost', 'krize', 'deprese'],
+        forms: ['Telefonicky', 'Online'],
+        payment: ['Zdarma'],
+        audience: ['Dospělí', 'Senioři'],
+        wait: 'Ihned / do 24 hodin',
+        hours: 'Denně 8:00–22:00',
+        location: 'Celá ČR (telefon / chat)',
+        phone: '+420 222 000 333',
+        email: 'podpora@zastavse.example',
+        desc: 'Rychlý rozhovor bez objednání a bez nutnosti uvádět celé jméno. Pomohou vám zorientovat se v prvních krocích.'
+      },
+      {
+        id: 'srv-4',
+        name: 'Studio Rovnováha',
+        type: 'Psychoterapie',
+        categories: ['uzkost', 'deprese', 'spanek'],
+        forms: ['Online'],
+        payment: ['Samoplátce'],
+        audience: ['Dospělí'],
+        wait: 'Do 5 dnů',
+        hours: 'Po–Pá 7:00–20:00',
+        location: 'Online (celá ČR)',
+        phone: '+420 222 000 444',
+        email: 'ahoj@rovnovaha-online.example',
+        desc: 'Online terapie z bezpečí domova se zaměřením na vyhoření, nastavení hranic a zdravější pracovní rytmus.'
+      },
+      {
+        id: 'srv-5',
+        name: 'Ambulance duševní pohody',
+        type: 'Psychiatrická péče',
+        categories: ['deprese', 'uzkost', 'spanek'],
+        forms: ['Osobně'],
+        payment: ['Na pojišťovnu'],
+        audience: ['Dospělí', 'Senioři'],
+        wait: 'Do 3–4 týdnů',
+        hours: 'Po–Pá 8:00–15:30',
+        location: 'Ostrava',
+        phone: '+420 596 000 555',
+        email: 'ordinace@ambulance-pohody.example',
+        desc: 'Lékařská péče při těžším průběhu deprese, dlouhodobé nespavosti nebo výrazné úzkosti. Možnost kombinace s terapií.'
+      },
+      {
+        id: 'srv-6',
+        name: 'Rodinná poradna Blízko',
+        type: 'Rodinná poradna',
+        categories: ['vztahy', 'deti'],
+        forms: ['Osobně', 'Online'],
+        payment: ['Zdarma'],
+        audience: ['Rodiny a páry', 'Dospělí'],
+        wait: 'Do 10 dnů',
+        hours: 'Po–Pá 9:00–17:30',
+        location: 'Plzeň / Online',
+        phone: '+420 377 000 666',
+        email: 'info@poradnablizko.example',
+        desc: 'Bezplatné konzultace pro páry, rodiče i rodiny. Pomáhají s komunikací, řešením konfliktů i obdobím rozchodu.'
+      },
+      {
+        id: 'srv-7',
+        name: 'Párová a rodinná terapie Most',
+        type: 'Rodinná poradna',
+        categories: ['vztahy'],
+        forms: ['Osobně', 'Online'],
+        payment: ['Samoplátce'],
+        audience: ['Rodiny a páry'],
+        wait: 'Do 7 dnů',
+        hours: 'Po–Pá 10:00–20:00',
+        location: 'Praha 5 / Online',
+        phone: '+420 222 000 777',
+        email: 'most@terapiemost.example',
+        desc: 'Bezpečný prostor pro oba partnery, kde se učí naslouchat si bez obviňování a hledat cestu, která funguje pro všechny.'
+      },
+      {
+        id: 'srv-8',
+        name: 'Klub pro mladé Maják',
+        type: 'Peer podpora',
+        categories: ['deti', 'uzkost'],
+        forms: ['Osobně', 'Online'],
+        payment: ['Zdarma'],
+        audience: ['Děti a mládež'],
+        wait: 'Do 3 dnů',
+        hours: 'Po–Pá 13:00–19:00',
+        location: 'Brno / Chat',
+        phone: '+420 541 000 888',
+        email: 'majak@klubmajak.example',
+        desc: 'Nízkoprahová podpora pro studenty a dospívající (12–26 let). Řeší školní stres, šikanu, vztahy i pocity osamělosti.'
+      },
+      {
+        id: 'srv-9',
+        name: 'Dětská psychologická ambulance',
+        type: 'Psychologická poradna',
+        categories: ['deti', 'vztahy'],
+        forms: ['Osobně'],
+        payment: ['Na pojišťovnu'],
+        audience: ['Děti a mládež', 'Rodiny a páry'],
+        wait: 'Do 3 týdnů',
+        hours: 'Po–Čt 8:30–16:00',
+        location: 'Olomouc',
+        phone: '+420 585 000 999',
+        email: 'detska@ambulance-ol.example',
+        desc: 'Citlivá práce s dětmi i rodiči při náhlých změnách chování, strachu ze školy nebo po náročné události v rodině.'
+      },
+      {
+        id: 'srv-10',
+        name: 'Krizové centrum Přístav',
+        type: 'Krizové centrum',
+        categories: ['krize', 'deprese'],
+        forms: ['Osobně', 'Telefonicky'],
+        payment: ['Zdarma'],
+        audience: ['Dospělí', 'Rodiny a páry', 'Senioři'],
+        wait: 'Bez objednání (tentýž den)',
+        hours: 'Po–Ne 8:00–20:00',
+        location: 'Hradec Králové',
+        phone: '+420 495 000 121',
+        email: 'pristav@kc-pristav.example',
+        desc: 'Okamžitá opora při truchlení, ztrátě blízkého, nehodě nebo náhlém životním zlomu. Možnost následné péče.'
+      },
+      {
+        id: 'srv-11',
+        name: 'Skupina Cesta ze ztráty',
+        type: 'Peer podpora',
+        categories: ['krize'],
+        forms: ['Osobně', 'Online'],
+        payment: ['Zdarma'],
+        audience: ['Dospělí', 'Senioři'],
+        wait: 'Pravidelně 1× týdně',
+        hours: 'Út a Čt 17:00–19:00',
+        location: 'Liberec / Online',
+        phone: '+420 485 000 131',
+        email: 'skupina@cestazeztraty.example',
+        desc: 'Bezpečná podpůrná skupina pro lidi, kteří procházejí truchlením. Nemusíte mluvit, stačí přijít a nebýt na to sám.'
+      },
+      {
+        id: 'srv-12',
+        name: 'Adiktologická poradna Nový krok',
+        type: 'Psychologická poradna',
+        categories: ['zavislosti', 'uzkost'],
+        forms: ['Osobně', 'Online', 'Telefonicky'],
+        payment: ['Zdarma', 'Na pojišťovnu'],
+        audience: ['Dospělí', 'Děti a mládež', 'Rodiny a páry'],
+        wait: 'Do 5 dnů',
+        hours: 'Po–Pá 9:00–18:00',
+        location: 'Praha 3 / Online',
+        phone: '+420 222 000 141',
+        email: 'novykrok@adiktologie.example',
+        desc: 'Respektující pomoc bez odsuzování pro lidi řešící alkohol, látky, hazard či digitální návyky – i pro jejich blízké.'
+      },
+      {
+        id: 'srv-13',
+        name: 'Peer komunita Čistý start',
+        type: 'Peer podpora',
+        categories: ['zavislosti'],
+        forms: ['Online', 'Osobně'],
+        payment: ['Zdarma'],
+        audience: ['Dospělí'],
+        wait: 'Ihned',
+        hours: 'Po–Ne 18:00–20:00',
+        location: 'Celá ČR (online)',
+        phone: '+420 222 000 151',
+        email: 'komunita@cistystart.example',
+        desc: 'Sdílení zkušeností s lidmi, kteří si prošli podobnou cestou. Praktické tipy pro udržení změny v každodenním životě.'
+      },
+      {
+        id: 'srv-14',
+        name: 'Centrum zdravého vztahu k jídlu',
+        type: 'Psychoterapie',
+        categories: ['spanek', 'deti', 'uzkost'],
+        forms: ['Online', 'Osobně'],
+        payment: ['Na pojišťovnu', 'Samoplátce'],
+        audience: ['Dospělí', 'Děti a mládež'],
+        wait: 'Do 10 dnů',
+        hours: 'Po–Pá 9:00–17:00',
+        location: 'Brno / Online',
+        phone: '+420 541 000 161',
+        email: 'podpora@vztahkjidlu.example',
+        desc: 'Interdisciplinární podpora psychologa a nutričního terapeuta pro lepší vztah k tělu, jídlu a přirozenému odpočinku.'
+      },
+      {
+        id: 'srv-15',
+        name: 'Finanční a dluhová poradna Opora',
+        type: 'Psychologická poradna',
+        categories: ['finance', 'krize'],
+        forms: ['Osobně', 'Telefonicky', 'Online'],
+        payment: ['Zdarma'],
+        audience: ['Dospělí', 'Rodiny a páry', 'Senioři'],
+        wait: 'Do 7 dnů',
+        hours: 'Po–Pá 8:30–16:30',
+        location: 'České Budějovice / Online',
+        phone: '+420 387 000 171',
+        email: 'opora@dluhovaporadna.example',
+        desc: 'Spojuje praktické řešení dluhů a finanční nejistoty s citlivou psychickou podporou, abyste na složité dopisy nebyli sami.'
+      },
+      {
+        id: 'srv-16',
+        name: 'Kariérní a pracovní restart',
+        type: 'Psychologická poradna',
+        categories: ['finance', 'uzkost'],
+        forms: ['Online'],
+        payment: ['Zdarma', 'Samoplátce'],
+        audience: ['Dospělí'],
+        wait: 'Do 5 dnů',
+        hours: 'Po–Pá 9:00–18:00',
+        location: 'Online (celá ČR)',
+        phone: '+420 222 000 181',
+        email: 'restart@pracovnipodpora.example',
+        desc: 'Konzultace po ztrátě zaměstnání, při dlouhodobém stresu v práci nebo hledání udržitelného tempa bez vyhoření.'
+      }
+    ];
+
+    const ARTICLES = [
+      {
+        id: 'art-1',
+        title: 'Jak poznat rozdíl mezi psychologem, psychoterapeutem a psychiatrem',
+        topic: 'Výběr pomoci',
+        readTime: '4 min čtení',
+        categoryLink: 'uzkost',
+        excerpt: 'Stručný průvodce, který vám pomůže rychle se zorientovat a vybrat správného odborníka pro vaši situaci.',
+        variant: 1,
+        paragraphs: [
+          'Když hledáte pomoc pro duševní zdraví, je úplně přirozené, že si nejste jistí, komu napsat jako prvnímu. Každá profese má trochu jinou roli a často spolu odborníci úzce spolupracují.',
+          'Pokud řešíte dlouhodobý stres, vztahové potíže nebo chcete porozumět sami sobě, bývá nejlepší volbou psycholog či psychoterapeut. Pokud se cítíte výrazně vyčerpaní, nespíte nebo potíže silně omezují váš běžný den, může pomoci také psychiatr.'
+        ],
+        bullets: [
+          'Psycholog – vystudoval psychologii, pomáhá s orientací v situaci, poradenstvím i diagnostikou.',
+          'Psychoterapeut – prošel dlouhodobým výcvikem a vede pravidelné rozhovory zaměřené na hlubší změnu.',
+          'Psychiatr – je lékař, může stanovit diagnózu, napsat neschopenku i doporučit léky, které uleví od akutních příznaků.'
+        ]
+      },
+      {
+        id: 'art-2',
+        title: 'První pomoc při návalu úzkosti: technika 5–4–3–2–1',
+        topic: 'Úzkost a stres',
+        readTime: '3 min čtení',
+        categoryLink: 'uzkost',
+        excerpt: 'Jednoduché cvičení, které během několika minut pomůže ukotvit mysl zpět v přítomnosti.',
+        variant: 2,
+        paragraphs: [
+          'Když přijde prudká úzkost nebo panika, mozek dostane falešný signál nebezpečí. Technika uzemnění 5–4–3–2–1 zapojí vaše smysly a dá tělu jasnou zprávu, že jste v bezpečí.',
+          'Nemusíte cvičení dělat dokonale. Stačí se rozhlédnout kolem sebe a pomalu, klidně i v duchu, pojmenovat věci, které právě vnímáte.'
+        ],
+        bullets: [
+          '5 věcí, které vidíte kolem sebe (např. hrnek, okno, barva stěny).',
+          '4 věci, kterých se můžete dotknout (látka rukávu, studená deska stolu).',
+          '3 zvuky, které slyšíte (tikání hodin, doprava venku, vlastní dech).',
+          '2 vůně, které vnímáte, a 1 věc, kterou můžete ochutnat.'
+        ]
+      },
+      {
+        id: 'art-3',
+        title: 'Když má potíže někdo blízký: jak začít rozhovor s respektem',
+        topic: 'Pro blízké',
+        readTime: '5 min čtení',
+        categoryLink: 'vztahy',
+        excerpt: 'Jak nabídnout podporu, aniž byste tlačili nebo dávali nevyžádané rady.',
+        variant: 3,
+        paragraphs: [
+          'Vidět blízkého člověka v nepohodě je těžké. Často máme chuť okamžitě situaci vyřešit, ale nejvíc obvykle pomůže obyčejné, klidné naslouchání bez hodnocení.',
+          'Vyberte si chvíli, kdy nejste ve spěchu, a začněte od toho, čeho si všímáte – například že působí unaveně nebo že si děláte starost.'
+        ],
+        bullets: [
+          'Mluvte za sebe: „Mám o tebe starost, jsem tu pro tebe.“',
+          'Nesnažte se pocity zlehčovat větami typu „to přejde“ nebo „ostatní to mají horší“.',
+          'Nabídněte konkrétní drobnost: „Chceš, abych ti pomohl/a najít kontakt nebo zavolal/a s tebou?“'
+        ]
+      },
+      {
+        id: 'art-4',
+        title: 'Spánek a psychická pohoda: 5 drobných kroků k lepšímu odpočinku',
+        topic: 'Spánek a tělo',
+        readTime: '4 min čtení',
+        categoryLink: 'spanek',
+        excerpt: 'Malé změny večerního režimu, které nevyžadují velkou disciplínu a skutečně pomáhají.',
+        variant: 4,
+        paragraphs: [
+          'Kvalita spánku a nálada se navzájem ovlivňují. Po několika nocích bez odpočinku je každý stres náročnější a myšlenky se snadněji rozjíždějí do obav.',
+          'Vyzkoušejte jeden nebo dva drobné kroky po dobu jednoho týdne. Velké změny přes noc bývají naopak dalším zdrojem tlaku.'
+        ],
+        bullets: [
+          'Ztlumte světla a odložte telefon alespoň 30 minut před spaním.',
+          'Když nezabíráte do 20 minut, vstaňte, sedněte si v přítmí a vraťte se, až přijde ospalost.',
+          'Sepsání zítřejších úkolů na papír pomůže hlavě přestat je dokola připomínat.'
+        ]
+      },
+      {
+        id: 'art-5',
+        title: 'Jak si vybrat psychoterapii, když máte omezený rozpočet',
+        topic: 'Výběr pomoci',
+        readTime: '4 min čtení',
+        categoryLink: 'deprese',
+        excerpt: 'Přehled možností bezplatné podpory, příspěvků zdravotních pojišťoven a neziskových poraden.',
+        variant: 5,
+        paragraphs: [
+          'Odborná podpora by neměla být nedostupná kvůli financím. V Česku existuje několik cest, jak získat kvalitní pomoc zdarma nebo s výrazným příspěvkem.',
+          'V našem katalogu služeb můžete využít filtr „Úhrada“ a okamžitě si vybrat služby hrazené pojišťovnou nebo zcela bezplatné.'
+        ],
+        bullets: [
+          'Krizová centra a občanské poradny poskytují první konzultace i krátkodobou péči zdarma.',
+          'Řada zdravotních pojišťoven nabízí preventivní příspěvky na psychoterapii online i osobně.',
+          'Terapeuti ve výcviku často nabízejí sníženou cenu pod pravidelnou supervizí.'
+        ]
+      },
+      {
+        id: 'art-6',
+        title: 'Vyhoření nemusí přijít náhle: včasné signály, že je čas zpomalit',
+        topic: 'Úzkost a stres',
+        readTime: '4 min čtení',
+        categoryLink: 'uzkost',
+        excerpt: 'Jak rozpoznat tiché příznaky dlouhodobého vyčerpání dřív, než dojde síla úplně.',
+        variant: 6,
+        paragraphs: [
+          'Vyhoření se netýká jen práce – může vzniknout i z dlouhodobé péče o blízké, studia nebo náročného rodinného období. Často přichází potichu.',
+          'Prvním krokem je všimnout si změny a dovolit si brát vlastní únavu vážně, aniž byste si ji vyčítali.'
+        ],
+        bullets: [
+          'Ráno se probouzíte stejně unavení jako večer a odpočinek o víkendu přestává stačit.',
+          'Věci, které vás dříve těšily, vás najednou nechávají chladnými nebo obtěžují.',
+          'Zvyšuje se podrážděnost, potíže se soustředěním a časté drobné zdravotní obtíže.'
+        ]
+      }
+    ];
+
+    /* ------------------------------------------------------------
+       3. STAV APLIKACE
+       ------------------------------------------------------------ */
+    const state = {
+      selectedCategory: 'uzkost',
+      filters: { form: 'Vše', payment: 'Vše', audience: 'Vše' },
+      selectedServiceId: 'srv-1',
+      articleTopic: 'Vše',
+      articleSearch: '',
+      activeArticleId: null,
+      guideTab: 'ai', // 'ai' | 'person'
+      chatMessages: [
+        {
+          role: 'bot',
+          text: 'Dobrý den, jsem váš klidný AI průvodce Centra Náruč. Pomohu vám zorientovat se v nabízených službách. Popište vlastními slovy, co právě řešíte, nebo vyberte jeden z rychlých dotazů níže.',
+          recCategory: null,
+          recServiceId: null,
+          isCrisis: false
+        }
+      ],
+      chatLoading: false,
+      contactSubmitted: false,
+      lastTicket: null,
+      breathTimer: null,
+      breathRunning: false,
+      breathStep: 0
+    };
+
+    /* ------------------------------------------------------------
+       4. POMOCNÉ FUNKCE
+       ------------------------------------------------------------ */
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, label = 'Zkopírováno') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label}: ${text}`);
+      } catch (e) {
+        showToast(`Číslo: ${text}`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* Geometrická koláž kruhů přesně podle předlohy pro karty článků */
+    function renderArticleCollage(variant = 1) {
+      const configs = {
+        1: `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="180" rx="22" fill="#72D6CE"/>
+              <circle cx="92" cy="86" r="46" fill="#FBB928"/>
+              <circle cx="242" cy="148" r="76" fill="#B8EBE7" fill-opacity="0.72"/>
+            </svg>`,
+        2: `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="180" rx="22" fill="#FBB928"/>
+              <circle cx="66" cy="142" r="72" fill="#72D6CE"/>
+              <circle cx="232" cy="76" r="42" fill="#FDF6E7"/>
+            </svg>`,
+        3: `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="180" rx="22" fill="#9EE2DC"/>
+              <circle cx="158" cy="74" r="52" fill="#63CEC5"/>
+              <circle cx="218" cy="142" r="64" fill="#FBB928"/>
+            </svg>`,
+        4: `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="180" rx="22" fill="#E6F8F6"/>
+              <circle cx="90" cy="110" r="68" fill="#72D6CE"/>
+              <circle cx="222" cy="64" r="40" fill="#FBB928"/>
+              <circle cx="250" cy="145" r="26" fill="#FFFFFF"/>
+            </svg>`,
+        5: `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="180" rx="22" fill="#FEF3D6"/>
+              <circle cx="245" cy="90" r="72" fill="#FBB928"/>
+              <circle cx="92" cy="84" r="46" fill="#72D6CE"/>
+            </svg>`,
+        6: `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="180" rx="22" fill="#72D6CE"/>
+              <circle cx="160" cy="168" r="96" fill="#FFFFFF" fill-opacity="0.7"/>
+              <circle cx="88" cy="68" r="32" fill="#FBB928"/>
+            </svg>`,
+      };
+      return configs[variant] || configs[1];
+    }
+
+    function renderBreadcrumb(items) {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button type="button" onclick="history.back()" class="pill-btn inline-flex items-center gap-2 bg-white border border-borderWarm hover:border-ink px-4 py-2 text-sm font-medium text-ink">
+            <span>←</span> Zpět
+          </button>
+          <nav aria-label="Drobečková navigace" class="text-sm text-inkMuted flex flex-wrap items-center gap-1.5">
+            ${items.map((it, idx) => idx < items.length - 1
+              ? `<a href="${it.href}" class="hover:text-ink underline-offset-2 hover:underline">${escapeHtml(it.label)}</a><span aria-hidden="true">/</span>`
+              : `<span class="text-ink font-medium">${escapeHtml(it.label)}</span>`
+            ).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    function getAllServicesWithCoordinator() {
+      return [COORDINATOR, ...SERVICES];
+    }
+
+    /* ------------------------------------------------------------
+       5. MOBILNÍ MENU & MODÁL MAPY STRÁNEK
+       ------------------------------------------------------------ */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    function openSitemapModal() {
+      const m = document.getElementById('sitemapModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSitemapModal() {
+      const m = document.getElementById('sitemapModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function gotoFromSitemap(hash) {
+      closeSitemapModal();
+      window.location.hash = hash;
+    }
+
+    document.getElementById('sitemapModal').addEventListener('click', (e) => {
+      if (e.target.id === 'sitemapModal') closeSitemapModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSitemapModal();
+        closeMobileMenu();
+      }
+    });
+
+    function navigateToHomeSection(sectionId, e) {
+      if (e) e.preventDefault();
+      if (window.location.hash !== '#home' && window.location.hash !== '') {
+        window.location.hash = '#home';
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    /* ------------------------------------------------------------
+       6. VYKRESLOVÁNÍ JEDNOTLIVÝCH STRÁNEK
+       ------------------------------------------------------------ */
+
+    /* STRÁNKA 1: ÚVOD (#home) */
+    function renderHome() {
+      const previewArticles = ARTICLES.slice(0, 3);
+      return `
+        <div class="page-view space-y-10 sm:space-y-12">
+          <!-- Hero banner (tyrkysový velký zaoblený box podle předlohy) -->
+          <section class="relative overflow-hidden bg-tealBrand rounded-[28px] px-6 sm:px-10 md:px-12 py-10 sm:py-12">
+            <!-- Jemný dekorativní kruh v pravém horním rohu jako na předloze -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/30"></div>
+            <div class="pointer-events-none absolute -bottom-28 right-24 w-56 h-56 rounded-full bg-tealHover/40 hidden md:block"></div>
+
+            <div class="relative z-10 max-w-2xl">
+              <span class="inline-flex items-center bg-cream text-ink font-heading font-bold text-xs px-4 py-1.5 rounded-full mb-5">
+                Rozcestník pomoci
+              </span>
+              <h1 class="font-heading font-extrabold text-4xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
+                Nejste v tom sami.
+              </h1>
+              <p class="mt-4 text-base sm:text-lg text-ink/90 leading-relaxed max-w-xl">
+                Pomůžeme vám bezpečně a přehledně najít správnou podporu pro duševní zdraví — ať jde o minuty, nebo o delší cestu.
+              </p>
+            </div>
+
+            <!-- TŘI VELKÁ HLAVNÍ TLAČÍTKA (přesně podle prvních 3 lístečků z mapy) -->
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-8">
+              <!-- 1. Potřebuji pomoct TEĎ -->
+              <a href="#krizove-linky" class="group rounded-[24px] bg-amberBrand hover:bg-amberHover p-6 transition-all flex flex-col justify-between min-h-[168px]">
+                <div class="flex items-start gap-4">
+                  <span class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                    ${ICONS.phone}
+                  </span>
+                  <div>
+                    <h2 class="font-heading font-extrabold text-xl text-ink leading-snug">
+                      Potřebuji pomoct TEĎ
+                    </h2>
+                    <p class="text-sm text-ink/85 mt-1.5 leading-relaxed">
+                      Krizové linky zdarma a nonstop — když potřebujete mluvit okamžitě.
+                    </p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-sm font-heading font-bold text-ink mt-5">
+                  Otevřít krizové linky ${ICONS.arrowRight}
+                </span>
+              </a>
+
+              <!-- 2. Chci nalézt službu, která mi sedne -->
+              <a href="#najit-sluzbu" class="group rounded-[24px] bg-white border-2 border-ink/10 hover:border-ink/30 p-6 transition-all flex flex-col justify-between min-h-[168px]">
+                <div class="flex items-start gap-4">
+                  <span class="w-12 h-12 rounded-full bg-tealLight text-ink flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                    ${ICONS.compass}
+                  </span>
+                  <div>
+                    <h2 class="font-heading font-extrabold text-xl text-ink leading-snug">
+                      Chci nalézt službu, která mi sedne
+                    </h2>
+                    <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">
+                      Projít oblasti pomoci, nebo se poradit s kontaktní osobou či AI průvodcem.
+                    </p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-sm font-heading font-bold text-ink mt-5">
+                  Vybrat cestu ${ICONS.arrowRight}
+                </span>
+              </a>
+
+              <!-- 3. Chci se informovat -->
+              <a href="#clanky" class="group rounded-[24px] bg-cream border-2 border-creamDark hover:border-ink/25 p-6 transition-all flex flex-col justify-between min-h-[168px]">
+                <div class="flex items-start gap-4">
+                  <span class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                    ${ICONS.book}
+                  </span>
+                  <div>
+                    <h2 class="font-heading font-extrabold text-xl text-ink leading-snug">
+                      Chci se informovat
+                    </h2>
+                    <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">
+                      Srozumitelné články, praktické tipy a pravidelný klidný newsletter.
+                    </p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-sm font-heading font-bold text-ink mt-5">
+                  Číst články a rady ${ICONS.arrowRight}
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Sekce „Jak to funguje?“ (velký žlutý box přesně podle předlohy) -->
+          <section id="jak-to-funguje" class="bg-amberBrand rounded-[28px] px-6 sm:px-10 py-10 sm:py-12">
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-ink text-center mb-8">
+              Jak to funguje?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-cream rounded-[22px] p-6 sm:p-7 text-center flex flex-col items-center">
+                <span class="w-11 h-11 rounded-full bg-tealBrand text-ink font-heading font-extrabold text-lg flex items-center justify-center mb-4">1</span>
+                <h3 class="font-heading font-bold text-lg text-ink">Vyberte, co právě řešíte</h3>
+                <p class="text-sm text-inkMuted mt-2">Zvolte oblast pomoci nebo svou situaci popište vlastními slovy.</p>
+              </div>
+              <div class="bg-cream rounded-[22px] p-6 sm:p-7 text-center flex flex-col items-center">
+                <span class="w-11 h-11 rounded-full bg-tealBrand text-ink font-heading font-extrabold text-lg flex items-center justify-center mb-4">2</span>
+                <h3 class="font-heading font-bold text-lg text-ink">Najdeme vaše ideální řešení</h3>
+                <p class="text-sm text-inkMuted mt-2">Porovnejte ověřené možnosti podle ceny, formy i čekací doby.</p>
+              </div>
+              <div class="bg-cream rounded-[22px] p-6 sm:p-7 text-center flex flex-col items-center">
+                <span class="w-11 h-11 rounded-full bg-tealBrand text-ink font-heading font-extrabold text-lg flex items-center justify-center mb-4">3</span>
+                <h3 class="font-heading font-bold text-lg text-ink">Spojte se přímo s odborníkem</h3>
+                <p class="text-sm text-inkMuted mt-2">Napište nezávazně vybrané službě — klidně i pod přezdívkou.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ukázka sekce „Tipy, články a rady“ -->
+          <section>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-ink">Tipy, články a rady</h2>
+                <p class="text-inkMuted mt-1">Srozumitelné texty, které vám pomohou udělat první krok.</p>
+              </div>
+              <a href="#clanky" class="pill-btn inline-flex items-center gap-2 bg-white border border-borderWarm hover:border-ink px-5 py-2.5 text-sm font-heading font-bold text-ink self-start sm:self-auto">
+                Zobrazit všechny články a newsletter ${ICONS.arrowRight}
+              </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${previewArticles.map(art => `
+                <article class="card-flat overflow-hidden flex flex-col cursor-pointer group hover:border-tealBrand transition-colors" onclick="openArticle('${art.id}')">
+                  <div class="p-3 pb-0">
+                    <div class="rounded-[18px] overflow-hidden aspect-[16/9]">
+                      ${renderArticleCollage(art.variant)}
+                    </div>
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col">
+                    <span class="text-xs font-heading font-bold text-inkMuted uppercase tracking-wide">${escapeHtml(art.topic)} · ${escapeHtml(art.readTime)}</span>
+                    <h3 class="font-heading font-bold text-lg text-ink mt-2 group-hover:underline">${escapeHtml(art.title)}</h3>
+                    <p class="text-sm text-inkMuted mt-2 leading-relaxed">${escapeHtml(art.excerpt)}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* STRÁNKA 2: KRIZOVÉ LINKY (#krizove-linky) */
+    function renderCrisis() {
+      return `
+        <div class="page-view space-y-8">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Krizové linky' }
+          ])}
+
+          <section class="bg-amberLight border-2 border-amberBrand/60 rounded-[28px] p-6 sm:p-10">
+            <span class="inline-block bg-amberBrand text-ink font-heading font-bold text-xs px-3.5 py-1 rounded-full mb-3">
+              Okamžitá pomoc • zdarma a nonstop
+            </span>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink">Krizové linky</h1>
+            <p class="text-inkMuted text-base sm:text-lg mt-2 max-w-2xl leading-relaxed">
+              Nemusíte na to být sami. Vytočte číslo přímo z telefonu nebo si ho zkopírujte — na druhém konci jsou lidé připravení vás v klidu vyslechnout.
+            </p>
+          </section>
+
+          <!-- Hlavní dvě krizové linky -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Linka první psychické pomoci 116 123 -->
+            <div class="card-flat p-6 sm:p-8 flex flex-col justify-between border-2 border-tealBrand">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-tealLight text-ink text-xs font-bold px-3 py-1 rounded-full">Nonstop 24/7</span>
+                  <span class="bg-tealLight text-ink text-xs font-bold px-3 py-1 rounded-full">Zdarma</span>
+                  <span class="bg-tealLight text-ink text-xs font-bold px-3 py-1 rounded-full">Anonymně</span>
+                  <span class="bg-amberLight text-ink text-xs font-bold px-3 py-1 rounded-full">Pro dospělé</span>
+                </div>
+                <h2 class="font-heading font-extrabold text-2xl text-ink">Linka první psychické pomoci</h2>
+                <p class="text-sm text-inkMuted mt-2.5 leading-relaxed">
+                  První pomoc při akutních krizích, úzkosti, pocitu bezmoci, těžkých životních situacích nebo když se potřebujete rychle zorientovat.
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-borderWarm flex flex-wrap items-center justify-between gap-3">
+                <a href="tel:116123" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-extrabold text-2xl px-6 py-3 inline-flex items-center gap-3">
+                  ${ICONS.phone} 116 123
+                </a>
+                <button type="button" onclick="copyText('116 123', 'Číslo zkopírováno')" class="pill-btn bg-cream hover:bg-creamDark border border-borderWarm px-4 py-2.5 text-sm font-medium inline-flex items-center gap-2">
+                  ${ICONS.copy} Zkopírovat číslo
+                </button>
+              </div>
+            </div>
+
+            <!-- Linka bezpečí 116 111 -->
+            <div class="card-flat p-6 sm:p-8 flex flex-col justify-between border-2 border-amberBrand">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-amberLight text-ink text-xs font-bold px-3 py-1 rounded-full">Nonstop 24/7</span>
+                  <span class="bg-amberLight text-ink text-xs font-bold px-3 py-1 rounded-full">Zdarma</span>
+                  <span class="bg-amberLight text-ink text-xs font-bold px-3 py-1 rounded-full">Anonymně</span>
+                  <span class="bg-tealLight text-ink text-xs font-bold px-3 py-1 rounded-full">Pro děti a studenty do 26 let</span>
+                </div>
+                <h2 class="font-heading font-extrabold text-2xl text-ink">Linka bezpečí</h2>
+                <p class="text-sm text-inkMuted mt-2.5 leading-relaxed">
+                  Důvěrná podpora po telefonu i formou chatu a e-mailu pro děti, dospívající a studenty v těžké situaci doma, ve škole nebo ve vztazích.
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-borderWarm flex flex-wrap items-center justify-between gap-3">
+                <a href="tel:116111" class="pill-btn bg-tealBrand hover:bg-tealHover text-ink font-heading font-extrabold text-2xl px-6 py-3 inline-flex items-center gap-3">
+                  ${ICONS.phone} 116 111
+                </a>
+                <button type="button" onclick="copyText('116 111', 'Číslo zkopírováno')" class="pill-btn bg-cream hover:bg-creamDark border border-borderWarm px-4 py-2.5 text-sm font-medium inline-flex items-center gap-2">
+                  ${ICONS.copy} Zkopírovat číslo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tísňové linky 112 a 155 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-borderWarm rounded-[22px] p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-inkMuted uppercase tracking-wide">Bezprostřední ohrožení života či zdraví</div>
+                <div class="font-heading font-bold text-lg text-ink mt-0.5">Jednotné evropské číslo tísně</div>
+              </div>
+              <a href="tel:112" class="pill-btn bg-ink text-white hover:bg-ink/90 font-heading font-extrabold text-xl px-5 py-2.5 shrink-0">112</a>
+            </div>
+            <div class="bg-white border border-borderWarm rounded-[22px] p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-inkMuted uppercase tracking-wide">Akutní zdravotní stav</div>
+                <div class="font-heading font-bold text-lg text-ink mt-0.5">Zdravotnická záchranná služba</div>
+              </div>
+              <a href="tel:155" class="pill-btn bg-ink text-white hover:bg-ink/90 font-heading font-extrabold text-xl px-5 py-2.5 shrink-0">155</a>
+            </div>
+          </div>
+
+          <!-- Interaktivní dechové cvičení 4-4-4 -->
+          <section class="bg-tealLight border border-tealBrand/50 rounded-[28px] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-lg">
+              <h2 class="font-heading font-extrabold text-2xl text-ink">Chvíle na zklidnění</h2>
+              <p class="text-inkMuted mt-2 leading-relaxed">
+                Než se spojíte nebo než si potřebujete trochu vydechnout, zkuste jednoduché rytmické dýchání <strong>4–4–4</strong>: 4 sekundy nádech, 4 sekundy zadržet, 4 sekundy výdech.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button id="breathToggleBtn" type="button" onclick="toggleBreathing()" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold px-6 py-3">
+                  Spustit cvičení
+                </button>
+                <span id="breathStatusText" class="text-sm font-heading font-bold text-ink">Připraveno ke spuštění</span>
+              </div>
+            </div>
+            <div class="w-48 h-48 flex items-center justify-center shrink-0">
+              <div id="breathCircle" class="breath-circle w-28 h-28 rounded-full bg-tealBrand flex items-center justify-center text-ink font-heading font-bold text-sm text-center px-2">
+                Nádech
+              </div>
+            </div>
+          </section>
+
+          <!-- Odkaz na dlouhodobou službu -->
+          <div class="text-center pt-2">
+            <p class="text-sm text-inkMuted mb-3">Nejde o akutní ohrožení a hledáte spíše dlouhodobou podporu?</p>
+            <a href="#najit-sluzbu" class="pill-btn inline-flex items-center gap-2 bg-white border-2 border-borderWarm hover:border-tealBrand px-6 py-3 font-heading font-bold text-ink">
+              Raději chci najít dlouhodobou službu ${ICONS.arrowRight}
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleBreathing() {
+      const btn = document.getElementById('breathToggleBtn');
+      const circle = document.getElementById('breathCircle');
+      const status = document.getElementById('breathStatusText');
+      if (!btn || !circle || !status) return;
+
+      if (state.breathRunning) {
+        clearInterval(state.breathTimer);
+        state.breathRunning = false;
+        btn.textContent = 'Spustit cvičení';
+        status.textContent = 'Zastaveno';
+        circle.textContent = 'Nádech';
+        circle.className = 'breath-circle w-28 h-28 rounded-full bg-tealBrand flex items-center justify-center text-ink font-heading font-bold text-sm text-center px-2';
+        return;
+      }
+
+      state.breathRunning = true;
+      state.breathStep = 0;
+      btn.textContent = 'Zastavit cvičení';
+
+      const phases = [
+        { label: 'Nádech', hint: 'Pomalu se nadechněte nosem (4 s)', cls: 'breath-inhale' },
+        { label: 'Zadržet', hint: 'Klidně dech podržte (4 s)', cls: 'breath-hold' },
+        { label: 'Výdech', hint: 'Dlouze vydechněte ústy (4 s)', cls: 'breath-exhale' },
+      ];
+
+      const runPhase = () => {
+        const p = phases[state.breathStep % phases.length];
+        circle.textContent = p.label;
+        status.textContent = p.hint;
+        circle.className = `breath-circle ${p.cls} w-28 h-28 rounded-full flex items-center justify-center text-ink font-heading font-bold text-sm text-center px-2`;
+        state.breathStep++;
+      };
+
+      runPhase();
+      state.breathTimer = setInterval(runPhase, 4000);
+    }
+
+    /* STRÁNKA 3: NAJÍT SLUŽBU – ROZCESTNÍK VĚTVENÍ (#najit-sluzbu) */
+    function renderFindService() {
+      return `
+        <div class="page-view space-y-8">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Najít službu' }
+          ])}
+
+          <div class="max-w-2xl">
+            <span class="inline-block bg-tealLight text-ink font-heading font-bold text-xs px-3.5 py-1 rounded-full mb-3">
+              Výběr cesty
+            </span>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink">
+              Jak chcete najít službu, která vám sedne?
+            </h1>
+            <p class="text-inkMuted text-base sm:text-lg mt-2 leading-relaxed">
+              Vyberte si způsob, který je vám právě teď příjemnější. Obě cesty vás dovedou k ověřeným možnostem a nezávaznému kontaktu.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Větev 1: Kategorizace -->
+            <a href="#kategorizace" class="group rounded-[28px] bg-tealBrand hover:bg-tealHover p-8 sm:p-10 transition-all flex flex-col justify-between min-h-[260px]">
+              <div>
+                <span class="w-14 h-14 rounded-full bg-white text-ink flex items-center justify-center mb-6 transition-transform group-hover:scale-105">
+                  ${ICONS.compass}
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-ink">Kategorizace</h2>
+                <p class="text-ink/90 mt-3 text-base leading-relaxed">
+                  Chci si vybrat oblast pomoci sám/sama a prohlédnout si odpovídající služby.
+                </p>
+              </div>
+              <span class="pill-btn inline-flex items-center gap-2 bg-white text-ink font-heading font-bold px-6 py-3 mt-8 self-start">
+                Vybrat kategorii ${ICONS.arrowRight}
+              </span>
+            </a>
+
+            <!-- Větev 2: Kontaktní osoba / AI chatbot -->
+            <a href="#pruvodce" class="group rounded-[28px] bg-amberBrand hover:bg-amberHover p-8 sm:p-10 transition-all flex flex-col justify-between min-h-[260px]">
+              <div>
+                <span class="w-14 h-14 rounded-full bg-white text-ink flex items-center justify-center mb-6 transition-transform group-hover:scale-105">
+                  ${ICONS.chat}
+                </span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-ink">Kontaktní osoba / AI chatbot</h2>
+                <p class="text-ink/90 mt-3 text-base leading-relaxed">
+                  Nevím přesně, jakou pomoc potřebuji. Chci si popovídat s AI průvodcem nebo se spojit s člověkem.
+                </p>
+              </div>
+              <span class="pill-btn inline-flex items-center gap-2 bg-white text-ink font-heading font-bold px-6 py-3 mt-8 self-start">
+                Poradit se ${ICONS.arrowRight}
+              </span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    /* STRÁNKA 4: KATEGORIZACE (#kategorizace) */
+    function renderCategories() {
+      return `
+        <div class="page-view space-y-8">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Najít službu', href: '#najit-sluzbu' },
+            { label: 'Kategorizace' }
+          ])}
+
+          <div>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink">S čím potřebujete pomoc?</h1>
+            <p class="text-inkMuted text-base sm:text-lg mt-2">Vyberte oblast, kterou právě řešíte.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${CATEGORIES.map(cat => `
+              <button type="button" onclick="selectCategory('${cat.id}')" class="group text-left rounded-[26px] ${cat.cardClass} p-5 sm:p-6 transition-all flex items-center gap-4">
+                <span class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                  ${ICONS[cat.icon]}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-heading font-bold text-lg text-ink leading-snug">${escapeHtml(cat.name)}</div>
+                  <div class="text-sm text-ink/75 mt-0.5">${escapeHtml(cat.desc)}</div>
+                </div>
+              </button>
+            `).join('')}
+
+            <!-- Zvláštní karta „Něco jiného“ ve stylu předlohy -->
+            <div class="rounded-[26px] bg-tealBrand p-5 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-11 h-11 rounded-full bg-white text-ink flex items-center justify-center shrink-0">
+                  ${ICONS.plus}
+                </span>
+                <div class="font-heading font-bold text-lg text-ink">Něco jiného</div>
+              </div>
+              <form onsubmit="handleCustomSituation(event)" class="flex items-center bg-white rounded-full p-1 pl-4 border border-ink/10">
+                <span class="text-inkMuted shrink-0 mr-2">${ICONS.search}</span>
+                <input id="customSituationInput" type="text" placeholder="Popište svou situaci..." class="w-full bg-transparent text-sm text-ink placeholder:text-inkMuted focus:outline-none py-1.5" />
+                <button type="submit" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-xs px-4 py-2 shrink-0 ml-1">
+                  Odeslat
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      state.filters = { form: 'Vše', payment: 'Vše', audience: 'Vše' };
+      window.location.hash = `#sluzby/${catId}`;
+    }
+
+    function handleCustomSituation(e) {
+      e.preventDefault();
+      const input = document.getElementById('customSituationInput');
+      const val = (input?.value || '').trim();
+      if (!val) {
+        showToast('Napište prosím krátce svou situaci.');
+        return;
+      }
+      // Zkusíme najít shodu podle klíčových slov
+      const lower = val.toLowerCase();
+      const matched = CATEGORIES.find(c => c.keywords.some(k => lower.includes(k)));
+      // Předáme do AI chatbota
+      state.guideTab = 'ai';
+      window.location.hash = '#pruvodce';
+      setTimeout(() => {
+        sendChatMessage(val, matched?.id || null);
+      }, 150);
+    }
+
+    /* STRÁNKA 5: VÝPIS SLUŽEB VE VYBRANÉ KATEGORII (#sluzby/<id>) */
+    function renderServices(catId) {
+      if (catId && CATEGORIES.some(c => c.id === catId)) {
+        state.selectedCategory = catId;
+      }
+      const currentCat = CATEGORIES.find(c => c.id === state.selectedCategory) || CATEGORIES[0];
+
+      const filtered = SERVICES.filter(s => {
+        const inCat = s.categories.includes(currentCat.id);
+        const matchForm = state.filters.form === 'Vše' || s.forms.includes(state.filters.form);
+        const matchPay = state.filters.payment === 'Vše' || s.payment.includes(state.filters.payment);
+        const matchAud = state.filters.audience === 'Vše' || s.audience.includes(state.filters.audience);
+        return inCat && matchForm && matchPay && matchAud;
+      });
+
+      const formOptions = ['Vše', 'Osobně', 'Online', 'Telefonicky'];
+      const payOptions = ['Vše', 'Zdarma', 'Na pojišťovnu', 'Samoplátce'];
+      const audOptions = ['Vše', 'Dospělí', 'Děti a mládež', 'Rodiny a páry', 'Senioři'];
+
+      return `
+        <div class="page-view space-y-7">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Najít službu', href: '#najit-sluzbu' },
+            { label: 'Kategorizace', href: '#kategorizace' },
+            { label: currentCat.name }
+          ])}
+
+          <div class="bg-tealLight border border-tealBrand/40 rounded-[28px] p-6 sm:p-8">
+            <h1 class="font-heading font-extrabold text-3xl text-ink">${escapeHtml(currentCat.name)}</h1>
+            <p class="text-inkMuted mt-1.5">${escapeHtml(currentCat.desc)} • vyberte si službu a napište jí nezávazně.</p>
+
+            <!-- Rychlý přepínač kategorií -->
+            <div class="flex flex-wrap gap-2 mt-5">
+              ${CATEGORIES.map(c => `
+                <button type="button" onclick="selectCategory('${c.id}')" class="pill-btn text-xs sm:text-sm font-medium px-3.5 py-1.5 ${c.id === currentCat.id ? 'bg-ink text-white' : 'bg-white border border-borderWarm text-ink hover:border-ink'}">
+                  ${escapeHtml(c.name)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Interaktivní filtry -->
+          <div class="card-flat p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div>
+                <div class="text-xs font-heading font-bold uppercase tracking-wide text-inkMuted mb-2">Forma podpory</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${formOptions.map(opt => `
+                    <button type="button" onclick="setFilter('form','${opt}')" class="pill-btn text-xs font-medium px-3 py-1.5 ${state.filters.form === opt ? 'bg-amberBrand text-ink font-bold' : 'bg-cream text-ink hover:bg-creamDark'}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-heading font-bold uppercase tracking-wide text-inkMuted mb-2">Úhrada</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${payOptions.map(opt => `
+                    <button type="button" onclick="setFilter('payment','${opt}')" class="pill-btn text-xs font-medium px-3 py-1.5 ${state.filters.payment === opt ? 'bg-tealBrand text-ink font-bold' : 'bg-cream text-ink hover:bg-creamDark'}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-heading font-bold uppercase tracking-wide text-inkMuted mb-2">Pro koho</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${audOptions.map(opt => `
+                    <button type="button" onclick="setFilter('audience','${opt}')" class="pill-btn text-xs font-medium px-3 py-1.5 ${state.filters.audience === opt ? 'bg-ink text-white font-bold' : 'bg-cream text-ink hover:bg-creamDark'}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Výpis karet služeb -->
+          ${filtered.length === 0 ? `
+            <div class="card-flat p-10 text-center">
+              <h2 class="font-heading font-bold text-xl text-ink">Tomuto filtru teď neodpovídá žádná služba</h2>
+              <p class="text-sm text-inkMuted mt-2">Zkuste uvolnit některý z filtrů, nebo se poraďte s naším AI průvodcem.</p>
+              <div class="flex flex-wrap justify-center gap-3 mt-5">
+                <button type="button" onclick="resetFilters()" class="pill-btn bg-tealBrand hover:bg-tealHover px-5 py-2.5 text-sm font-heading font-bold text-ink">Zrušit filtry</button>
+                <a href="#pruvodce" class="pill-btn bg-amberBrand hover:bg-amberHover px-5 py-2.5 text-sm font-heading font-bold text-ink">Poradit se v AI chatbotu</a>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${filtered.map(s => `
+                <article class="card-flat p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span class="bg-tealLight text-ink text-xs font-heading font-bold px-3 py-1 rounded-full">${escapeHtml(s.type)}</span>
+                      <span class="text-[11px] font-medium text-inkMuted bg-cream px-2.5 py-0.5 rounded-full">Ukázkový záznam</span>
+                    </div>
+                    <h2 class="font-heading font-extrabold text-xl text-ink">${escapeHtml(s.name)}</h2>
+                    <p class="text-sm text-inkMuted mt-2 leading-relaxed">${escapeHtml(s.desc)}</p>
+
+                    <div class="flex flex-wrap gap-1.5 mt-4">
+                      ${s.payment.map(p => `<span class="text-xs font-medium bg-amberLight text-ink px-2.5 py-1 rounded-full">${escapeHtml(p)}</span>`).join('')}
+                      ${s.forms.map(f => `<span class="text-xs font-medium bg-cream text-ink px-2.5 py-1 rounded-full">${escapeHtml(f)}</span>`).join('')}
+                    </div>
+
+                    <div class="text-xs text-inkMuted mt-4 space-y-1">
+                      <div><strong class="text-ink">Lokalita:</strong> ${escapeHtml(s.location)}</div>
+                      <div><strong class="text-ink">Čekací doba:</strong> ${escapeHtml(s.wait)}</div>
+                    </div>
+                  </div>
+                  <div class="mt-5 pt-4 border-t border-borderWarm">
+                    <button type="button" onclick="openContactForService('${s.id}')" class="pill-btn w-full bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold py-3 px-5 inline-flex items-center justify-center gap-2">
+                      Kontaktovat službu ${ICONS.arrowRight}
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setFilter(key, val) {
+      state.filters[key] = val;
+      renderRoute();
+    }
+
+    function resetFilters() {
+      state.filters = { form: 'Vše', payment: 'Vše', audience: 'Vše' };
+      renderRoute();
+    }
+
+    function openContactForService(serviceId) {
+      state.selectedServiceId = serviceId;
+      state.contactSubmitted = false;
+      window.location.hash = '#kontakt';
+    }
+
+    /* STRÁNKA 6: KONTAKTNÍ OSOBA / AI CHATBOT (#pruvodce) */
+    function renderGuide() {
+      const quickPrompts = [
+        'Cítím dlouhodobý stres a úzkost',
+        'Hledám pomoc pro dospívající dítě',
+        'Chci bezplatnou podporu online',
+        'Procházím rozchodem a nevím, jak dál'
+      ];
+
+      return `
+        <div class="page-view space-y-7">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Najít službu', href: '#najit-sluzbu' },
+            { label: 'Kontaktní osoba / AI chatbot' }
+          ])}
+
+          <div>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink">Kontaktní osoba a AI průvodce</h1>
+            <p class="text-inkMuted mt-2">Vyberte si, zda chcete nejdřív nezávazně napsat AI průvodci, nebo se rovnou spojit s lidskou koordinátorkou péče.</p>
+          </div>
+
+          <!-- Přepínač záložek na mobilu / tabletu -->
+          <div class="flex gap-2 lg:hidden">
+            <button type="button" onclick="setGuideTab('ai')" class="pill-btn flex-1 py-2.5 text-sm font-heading font-bold ${state.guideTab === 'ai' ? 'bg-tealBrand text-ink' : 'bg-white border border-borderWarm text-inkMuted'}">AI chatbot</button>
+            <button type="button" onclick="setGuideTab('person')" class="pill-btn flex-1 py-2.5 text-sm font-heading font-bold ${state.guideTab === 'person' ? 'bg-amberBrand text-ink' : 'bg-white border border-borderWarm text-inkMuted'}">Kontaktní osoba</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- SEKCE A: AI CHATBOT -->
+            <section class="lg:col-span-8 card-flat overflow-hidden flex flex-col ${state.guideTab === 'person' ? 'hidden lg:flex' : 'flex'}">
+              <div class="bg-tealLight px-6 py-4 border-b border-borderWarm flex items-start gap-3">
+                <span class="w-10 h-10 rounded-full bg-white text-ink flex items-center justify-center shrink-0">
+                  ${ICONS.chat}
+                </span>
+                <div>
+                  <div class="font-heading font-bold text-base text-ink">AI průvodce službami</div>
+                  <p class="text-xs text-inkMuted mt-0.5">
+                    AI průvodce pomáhá zorientovat se v nabízených službách. Nenahrazuje lékaře ani krizovou linku.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Historie zpráv -->
+              <div id="chatMessagesBox" class="chat-scroll p-5 space-y-4 overflow-y-auto max-h-[420px] min-h-[280px] bg-cream/40">
+                ${state.chatMessages.map(m => `
+                  <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-[88%] rounded-[20px] px-4 py-3 text-sm leading-relaxed ${
+                      m.role === 'user'
+                        ? 'bg-tealBrand text-ink font-medium rounded-br-md'
+                        : 'bg-white border border-borderWarm text-ink rounded-bl-md'
+                    }">
+                      <p class="whitespace-pre-line">${escapeHtml(m.text)}</p>
+                      ${m.isCrisis ? `
+                        <div class="mt-3 p-3.5 rounded-[16px] bg-amberLight border-2 border-amberBrand">
+                          <div class="font-heading font-bold text-ink text-xs uppercase tracking-wide mb-2">Okamžitá pomoc zdarma a nonstop</div>
+                          <div class="flex flex-wrap gap-2">
+                            <a href="tel:116123" class="pill-btn bg-amberBrand text-ink font-heading font-bold text-xs px-3.5 py-1.5">116 123 (dospělí)</a>
+                            <a href="tel:116111" class="pill-btn bg-tealBrand text-ink font-heading font-bold text-xs px-3.5 py-1.5">116 111 (děti a studenti)</a>
+                            <a href="tel:112" class="pill-btn bg-ink text-white font-heading font-bold text-xs px-3.5 py-1.5">112 (tíseň)</a>
+                          </div>
+                        </div>
+                      ` : ''}
+                      ${m.recCategory ? `
+                        <div class="mt-3 flex flex-wrap gap-2">
+                          <button type="button" onclick="selectCategory('${m.recCategory}')" class="pill-btn bg-tealLight hover:bg-tealBrand text-ink font-heading font-bold text-xs px-3.5 py-1.5">
+                            Zobrazit služby: ${escapeHtml(CATEGORIES.find(c => c.id === m.recCategory)?.name || '')}
+                          </button>
+                          ${m.recServiceId ? `
+                            <button type="button" onclick="openContactForService('${m.recServiceId}')" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-xs px-3.5 py-1.5">
+                              Kontaktovat doporučenou službu →
+                            </button>
+                          ` : ''}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+                ${state.chatLoading ? `
+                  <div class="flex justify-start">
+                    <div class="bg-white border border-borderWarm rounded-[20px] px-4 py-3 text-sm text-inkMuted">
+                      Přemýšlím nad nejlepším doporučením…
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Rychlé dotazy -->
+              <div class="px-5 pt-3 pb-2 bg-white border-t border-borderWarm flex flex-wrap gap-1.5">
+                ${quickPrompts.map(q => `
+                  <button type="button" onclick="sendChatMessage('${q.replace(/'/g, "\\'")}')" class="pill-btn bg-cream hover:bg-amberLight border border-borderWarm text-xs text-ink px-3 py-1.5">
+                    ${escapeHtml(q)}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Input pole -->
+              <form onsubmit="handleChatSubmit(event)" class="p-4 bg-white flex items-center gap-2">
+                <input id="chatInput" type="text" placeholder="Napište, s čím byste potřebovali pomoci..." class="flex-1 bg-cream border border-borderWarm rounded-full px-4 py-2.5 text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-ink" />
+                <button type="submit" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-sm px-5 py-2.5 shrink-0">
+                  Odeslat
+                </button>
+              </form>
+            </section>
+
+            <!-- SEKCE B: KONTAKTNÍ OSOBA -->
+            <aside class="lg:col-span-4 rounded-[28px] bg-amberBrand p-6 sm:p-7 ${state.guideTab === 'ai' ? 'hidden lg:block' : 'block'}">
+              <div class="flex items-center gap-4 mb-5">
+                <!-- Stylizovaný geometrický avatar -->
+                <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
+                  <svg viewBox="0 0 64 64" class="w-16 h-16" aria-hidden="true">
+                    <rect width="64" height="64" fill="#E6F8F6"/>
+                    <circle cx="32" cy="24" r="12" fill="#1E2422"/>
+                    <path d="M12 58c4-12 12-18 20-18s16 6 20 18" fill="#72D6CE"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block bg-white/80 text-ink text-[11px] font-heading font-bold px-2.5 py-0.5 rounded-full mb-1">Ukázkový profil</span>
+                  <h2 class="font-heading font-extrabold text-lg text-ink leading-snug">Bc. Klára Novotná</h2>
+                  <div class="text-xs font-medium text-ink/80">Koordinátorka péče</div>
+                </div>
+              </div>
+
+              <p class="text-sm text-ink/90 leading-relaxed">
+                „Stačí zavolat nebo napsat pár řádků — i anonymně. Pomohu vám vybrat službu bez zbytečného hledání.“
+              </p>
+
+              <div class="bg-cream rounded-[20px] p-4 mt-5 space-y-2 text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-inkMuted">Dostupnost:</span>
+                  <strong class="text-ink">Po–Pá 9:00–17:00</strong>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-inkMuted">Telefon:</span>
+                  <strong class="text-ink">+420 222 000 100</strong>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-inkMuted">E-mail:</span>
+                  <strong class="text-ink truncate">klara.novotna@...</strong>
+                </div>
+              </div>
+
+              <button type="button" onclick="openContactForService('koordinator-klara')" class="pill-btn w-full bg-white hover:bg-cream text-ink font-heading font-bold py-3 px-5 mt-5 inline-flex items-center justify-center gap-2">
+                Spojit se s kontaktní osobou ${ICONS.arrowRight}
+              </button>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    function setGuideTab(tab) {
+      state.guideTab = tab;
+      renderRoute();
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const val = (input?.value || '').trim();
+      if (!val || state.chatLoading) return;
+      input.value = '';
+      sendChatMessage(val);
+    }
+
+    function detectCrisis(text) {
+      const lower = text.toLowerCase();
+      const words = ['sebevraž', 'sebevraz', 'ublížit si', 'ublizit si', 'nechci žít', 'nechci zit', 'skončit to', 'skoncit to', 'zabít', 'ohrožení', 'umřít'];
+      return words.some(w => lower.includes(w));
+    }
+
+    function getLocalFallbackReply(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes('dítě') || lower.includes('dospívaj') || lower.includes('škol') || lower.includes('šikan')) {
+        return {
+          text: 'Děkuji, že hledáte pomoc pro mladého člověka. U dospívajících i dětí dobře funguje nízkoprahová a citlivá podpora. Doporučuji podívat se do kategorie „Děti a dospívající“, nebo přímo kontaktovat Klub pro mladé Maják.',
+          recCategory: 'deti',
+          recServiceId: 'srv-8'
+        };
+      }
+      if (lower.includes('rozchod') || lower.includes('vztah') || lower.includes('partner') || lower.includes('rodin')) {
+        return {
+          text: 'Rozchod nebo napětí ve vztazích dokáže hodně vyčerpat. Nemusíte to nést sami. Doporučuji kategorii „Rodinné a partnerské vztahy“, kde najdete i bezplatnou Rodinnou poradnu Blízko.',
+          recCategory: 'vztahy',
+          recServiceId: 'srv-6'
+        };
+      }
+      if (lower.includes('online') || lower.includes('zdarma') || lower.includes('bezplatn')) {
+        return {
+          text: 'Rozumím, že hledáte dostupnou podporu zdarma nebo z domova. Můžete využít bezplatnou linku Zastav se, případně se nezávazně spojit s naší koordinátorkou péče.',
+          recCategory: 'uzkost',
+          recServiceId: 'srv-3'
+        };
+      }
+      if (lower.includes('spán') || lower.includes('nespav') || lower.includes('jídl')) {
+        return {
+          text: 'Dlouhodobá únava a potíže se spánkem se silně promítají do psychické pohody. Mrkněte do kategorie „Spánek, jídlo a tělo“.',
+          recCategory: 'spanek',
+          recServiceId: 'srv-14'
+        };
+      }
+      if (lower.includes('dluh') || lower.includes('financ') || lower.includes('prác') || lower.includes('peníz')) {
+        return {
+          text: 'Finanční nejistota je velký zdroj stresu. Doporučuji kategorii „Práce, dluhy a finance“, kde najdete i bezplatnou poradnu Opora.',
+          recCategory: 'finance',
+          recServiceId: 'srv-15'
+        };
+      }
+      return {
+        text: 'Děkuji za zprávu. Podle toho, co popisujete, by vám mohla pomoci kategorie „Úzkost, stres a vyhoření“, případně krátký nezávazný rozhovor s koordinátorkou péče Bc. Klárou Novotnou.',
+        recCategory: 'uzkost',
+        recServiceId: 'srv-1'
+      };
+    }
+
+    async function sendChatMessage(text, presetCategory = null) {
+      if (!text) return;
+      const isCrisis = detectCrisis(text);
+      state.chatMessages.push({ role: 'user', text });
+      state.chatLoading = true;
+      renderRoute();
+      scrollChatBottom();
+
+      // Bezpečnostní pojistka pro akutní krizi
+      if (isCrisis) {
+        state.chatLoading = false;
+        state.chatMessages.push({
+          role: 'bot',
+          text: 'Moc mě mrzí, že prožíváte takhle těžkou chvíli. Prosím, nezůstávejte na to teď sami a zavolejte okamžitě někomu z odborníků — jsou tu pro vás zdarma a nonstop.',
+          isCrisis: true,
+          recCategory: null,
+          recServiceId: null
+        });
+        renderRoute();
+        scrollChatBottom();
+        return;
+      }
+
+      // Pokus o volání Gemini API (s plynulým lokálním fallbackem)
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const systemPrompt = "Jsi empatický, stručný a nediagnostický český AI průvodce webového rozcestníku služeb duševního zdraví Centrum Náruč. Nikdy nediagnostikuješ ani nepředepisuješ léky. Při zmínce o sebepoškozování nebo ohrožení okamžitě odkazuješ na 116 123, 116 111 a 112. Odpovídej přirozenou češtinou do 3–4 vět a laskavě uživatele nasměruj k dalšímu kroku.";
+
+        const resp = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] }
+          })
+        });
+
+        if (!resp.ok) throw new Error('Fallback');
+        const data = await resp.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const local = getLocalFallbackReply(text);
+
+        state.chatMessages.push({
+          role: 'bot',
+          text: aiText || local.text,
+          recCategory: presetCategory || local.recCategory,
+          recServiceId: local.recServiceId,
+          isCrisis: false
+        });
+      } catch (err) {
+        const local = getLocalFallbackReply(text);
+        state.chatMessages.push({
+          role: 'bot',
+          text: local.text,
+          recCategory: presetCategory || local.recCategory,
+          recServiceId: local.recServiceId,
+          isCrisis: false
+        });
+      } finally {
+        state.chatLoading = false;
+        renderRoute();
+        scrollChatBottom();
+      }
+    }
+
+    function scrollChatBottom() {
+      const box = document.getElementById('chatMessagesBox');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    /* STRÁNKA 7: KONTAKTOVÁNÍ SLUŽBY (#kontakt) */
+    function renderContact() {
+      const all = getAllServicesWithCoordinator();
+      const srv = all.find(s => s.id === state.selectedServiceId) || SERVICES[0];
+
+      if (state.contactSubmitted && state.lastTicket) {
+        return `
+          <div class="page-view max-w-2xl mx-auto py-8">
+            <div class="card-flat p-8 sm:p-10 text-center space-y-5">
+              <div class="w-16 h-16 rounded-full bg-tealBrand text-ink flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="inline-block bg-amberLight text-ink font-heading font-bold text-xs px-3.5 py-1 rounded-full">
+                Číslo požadavku: ${escapeHtml(state.lastTicket.code)}
+              </span>
+              <h1 class="font-heading font-extrabold text-3xl text-ink">Děkujeme, váš vzkaz je připravený</h1>
+              <p class="text-inkMuted leading-relaxed">
+                Ozveme se vám nejpozději do 1 pracovního dne prostřednictvím zvolené formy (<strong>${escapeHtml(state.lastTicket.method)}</strong>) pro službu <strong>${escapeHtml(srv.name)}</strong>.
+              </p>
+              <div class="bg-cream rounded-[18px] p-4 text-xs text-inkMuted">
+                Toto je ukázkový prototyp — žádné osobní údaje se nikam skutečně neodesílají ani neukládají.
+              </div>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <a href="#home" class="pill-btn bg-tealBrand hover:bg-tealHover text-ink font-heading font-bold px-6 py-3">Zpět na úvodní stránku</a>
+                <a href="#clanky" class="pill-btn bg-white border border-borderWarm hover:border-ink text-ink font-heading font-bold px-6 py-3">Přejít na články</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="page-view space-y-7">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Kontaktování služby' }
+          ])}
+
+          <div>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink">Kontaktování služby</h1>
+            <p class="text-inkMuted mt-1.5">Napište nezávazně vybrané službě nebo naší koordinátorce péče. Můžete zůstat i pod přezdívkou.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Shrnutí vybrané služby -->
+            <aside class="lg:col-span-5 card-flat p-6 space-y-4">
+              <div>
+                <label for="serviceSelect" class="block text-xs font-heading font-bold uppercase tracking-wide text-inkMuted mb-1.5">Vybraná služba</label>
+                <select id="serviceSelect" onchange="changeSelectedService(this.value)" class="w-full bg-cream border border-borderWarm rounded-2xl px-4 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-ink">
+                  ${all.map(s => `<option value="${s.id}" ${s.id === srv.id ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.type)})</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="pt-2 border-t border-borderWarm space-y-2.5 text-sm">
+                <div class="flex justify-between gap-2"><span class="text-inkMuted">Typ:</span><strong class="text-ink">${escapeHtml(srv.type)}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-inkMuted">Úhrada:</span><strong class="text-ink">${escapeHtml(srv.payment.join(', '))}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-inkMuted">Forma:</span><strong class="text-ink">${escapeHtml(srv.forms.join(', '))}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-inkMuted">Čekací doba:</span><strong class="text-ink">${escapeHtml(srv.wait)}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-inkMuted">Provozní doba:</span><strong class="text-ink">${escapeHtml(srv.hours)}</strong></div>
+              </div>
+
+              <div class="pt-3 border-t border-borderWarm flex flex-col gap-2">
+                <button type="button" onclick="copyText('${srv.phone}', 'Telefon zkopírován')" class="pill-btn bg-tealLight hover:bg-tealBrand text-ink text-sm font-medium py-2.5 px-4 inline-flex items-center justify-center gap-2">
+                  ${ICONS.copy} ${escapeHtml(srv.phone)}
+                </button>
+                <button type="button" onclick="copyText('${srv.email}', 'E-mail zkopírován')" class="pill-btn bg-cream hover:bg-creamDark text-ink text-sm font-medium py-2.5 px-4 inline-flex items-center justify-center gap-2">
+                  ${ICONS.copy} ${escapeHtml(srv.email)}
+                </button>
+              </div>
+            </aside>
+
+            <!-- Nezávazný kontaktní formulář -->
+            <form onsubmit="submitContactForm(event)" class="lg:col-span-7 card-flat p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h2 class="font-heading font-extrabold text-xl text-ink">Nezávazný vzkaz</h2>
+                <span class="bg-tealLight text-ink text-xs font-bold px-3 py-1 rounded-full">Můžete zůstat i pod přezdívkou</span>
+              </div>
+
+              <div>
+                <label for="cName" class="block text-sm font-medium text-ink mb-1.5">Jméno nebo přezdívka *</label>
+                <input id="cName" type="text" required placeholder="např. Jana nebo K." class="w-full bg-cream border border-borderWarm rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-ink" />
+              </div>
+
+              <div>
+                <span class="block text-sm font-medium text-ink mb-2">Jak se vám máme ozvat? *</span>
+                <div class="flex flex-wrap gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="cMethod" value="Telefon" checked class="sr-only peer" />
+                    <span class="pill-btn inline-block px-4 py-2 text-sm border border-borderWarm bg-cream peer-checked:bg-amberBrand peer-checked:border-amberBrand peer-checked:font-bold">Telefon</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="cMethod" value="E-mail" class="sr-only peer" />
+                    <span class="pill-btn inline-block px-4 py-2 text-sm border border-borderWarm bg-cream peer-checked:bg-amberBrand peer-checked:border-amberBrand peer-checked:font-bold">E-mail</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="cMethod" value="Videohovor" class="sr-only peer" />
+                    <span class="pill-btn inline-block px-4 py-2 text-sm border border-borderWarm bg-cream peer-checked:bg-amberBrand peer-checked:border-amberBrand peer-checked:font-bold">Videohovor</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cContact" class="block text-sm font-medium text-ink mb-1.5">Kontaktní údaj *</label>
+                  <input id="cContact" type="text" required placeholder="telefon nebo e-mail" class="w-full bg-cream border border-borderWarm rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label for="cTime" class="block text-sm font-medium text-ink mb-1.5">Preferovaný čas</label>
+                  <select id="cTime" class="w-full bg-cream border border-borderWarm rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-ink">
+                    <option>Kdykoliv</option>
+                    <option>Dopoledne</option>
+                    <option>Odpoledne</option>
+                    <option>Podvečer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cNote" class="block text-sm font-medium text-ink mb-1.5">Stručně: s čím můžeme pomoci? (nepovinné)</label>
+                <textarea id="cNote" rows="3" placeholder="Stačí pár slov, detaily si řekneme až při kontaktu..." class="w-full bg-cream border border-borderWarm rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-ink"></textarea>
+              </div>
+
+              <label class="flex items-start gap-3 cursor-pointer text-sm text-inkMuted">
+                <input id="cConsent" type="checkbox" required class="mt-1 accent-ink w-4 h-4 rounded" />
+                <span>Souhlasím se zpracováním údajů pro účely zpětného kontaktu v rámci této ukázky.</span>
+              </label>
+
+              <button type="submit" class="pill-btn w-full bg-amberBrand hover:bg-amberHover text-ink font-heading font-extrabold py-3.5 px-6 text-base">
+                Odeslat nezávaznou poptávku
+              </button>
+            </form>
+          </div>
+
+          <!-- Bezpečnostní připomínka -->
+          <div class="bg-amberLight border border-amberBrand/60 rounded-[22px] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p class="text-sm text-ink">
+              <strong>Zhoršuje se vaše situace právě teď?</strong> Nečekejte na odpověď — krizové linky jsou tu nonstop.
+            </p>
+            <a href="#krizove-linky" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-sm px-5 py-2.5 shrink-0">
+              Přejít na krizové linky
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeSelectedService(id) {
+      state.selectedServiceId = id;
+      renderRoute();
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      const method = document.querySelector('input[name="cMethod"]:checked')?.value || 'Telefon';
+      const code = 'CN-' + Math.floor(1000 + Math.random() * 9000);
+      state.lastTicket = { code, method };
+      state.contactSubmitted = true;
+      renderRoute();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* STRÁNKA 8: ČLÁNKY A NEWSLETTER (#clanky) */
+    function renderArticles() {
+      if (state.activeArticleId) {
+        const art = ARTICLES.find(a => a.id === state.activeArticleId);
+        if (art) {
+          const cat = CATEGORIES.find(c => c.id === art.categoryLink);
+          return `
+            <div class="page-view max-w-3xl mx-auto space-y-7">
+              <button type="button" onclick="closeArticle()" class="pill-btn inline-flex items-center gap-2 bg-white border border-borderWarm hover:border-ink px-4 py-2 text-sm font-medium text-ink">
+                ← Zpět na články
+              </button>
+
+              <article class="card-flat overflow-hidden">
+                <div class="p-4 sm:p-6 pb-0">
+                  <div class="rounded-[22px] overflow-hidden aspect-[16/7]">
+                    ${renderArticleCollage(art.variant)}
+                  </div>
+                </div>
+                <div class="p-6 sm:p-10 space-y-5">
+                  <div class="flex flex-wrap gap-2 text-xs font-heading font-bold">
+                    <span class="bg-tealLight text-ink px-3 py-1 rounded-full">${escapeHtml(art.topic)}</span>
+                    <span class="bg-cream text-inkMuted px-3 py-1 rounded-full">${escapeHtml(art.readTime)}</span>
+                  </div>
+                  <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink leading-tight">${escapeHtml(art.title)}</h1>
+                  ${art.paragraphs.map(p => `<p class="text-base text-ink/90 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
+                  <ul class="space-y-2.5 bg-cream rounded-[20px] p-5 text-sm sm:text-base text-ink list-disc pl-9">
+                    ${art.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+                  </ul>
+
+                  ${cat ? `
+                    <div class="pt-4 border-t border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <span class="text-sm text-inkMuted">Hledáte konkrétní podporu k tomuto tématu?</span>
+                      <button type="button" onclick="selectCategory('${cat.id}')" class="pill-btn bg-amberBrand hover:bg-amberHover text-ink font-heading font-bold text-sm px-5 py-2.5">
+                        Služby: ${escapeHtml(cat.name)} →
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              </article>
+            </div>
+          `;
+        }
+      }
+
+      const topics = ['Vše', 'Úzkost a stres', 'Výběr pomoci', 'Vztahy', 'Spánek a tělo', 'Pro blízké'];
+      const filtered = ARTICLES.filter(a => {
+        const matchTopic = state.articleTopic === 'Vše' || a.topic === state.articleTopic;
+        const q = state.articleSearch.trim().toLowerCase();
+        const matchSearch = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q);
+        return matchTopic && matchSearch;
+      });
+
+      return `
+        <div class="page-view space-y-8">
+          ${renderBreadcrumb([
+            { label: 'Úvod', href: '#home' },
+            { label: 'Články a newsletter' }
+          ])}
+
+          <div>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink">Tipy, články a rady</h1>
+            <p class="text-inkMuted text-base sm:text-lg mt-2">Srozumitelné texty, které vám pomohou udělat první krok.</p>
+          </div>
+
+          <!-- Vyhledávání a filtry témat -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              ${topics.map(t => `
+                <button type="button" onclick="setArticleTopic('${t}')" class="pill-btn text-xs sm:text-sm font-medium px-4 py-2 ${state.articleTopic === t ? 'bg-ink text-white' : 'bg-white border border-borderWarm text-ink hover:border-ink'}">${t}</button>
+              `).join('')}
+            </div>
+            <div class="relative w-full md:w-64 shrink-0">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-inkMuted">${ICONS.search}</span>
+              <input type="text" value="${escapeHtml(state.articleSearch)}" oninput="setArticleSearch(this.value)" placeholder="Hledat v článcích..." class="w-full bg-white border border-borderWarm rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+
+          <!-- Mřížka článků -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${filtered.map(art => `
+              <article class="card-flat overflow-hidden flex flex-col cursor-pointer group hover:border-tealBrand transition-colors" onclick="openArticle('${art.id}')">
+                <div class="p-3 pb-0">
+                  <div class="rounded-[18px] overflow-hidden aspect-[16/9]">
+                    ${renderArticleCollage(art.variant)}
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                  <span class="text-xs font-heading font-bold text-inkMuted uppercase tracking-wide">${escapeHtml(art.topic)} · ${escapeHtml(art.readTime)}</span>
+                  <h2 class="font-heading font-bold text-lg text-ink mt-2 group-hover:underline">${escapeHtml(art.title)}</h2>
+                  <p class="text-sm text-inkMuted mt-2 leading-relaxed">${escapeHtml(art.excerpt)}</p>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <!-- Sekce Newsletter -->
+          <section class="bg-amberBrand rounded-[28px] p-7 sm:p-10">
+            <div class="max-w-2xl">
+              <span class="inline-block bg-cream text-ink font-heading font-bold text-xs px-3.5 py-1 rounded-full mb-3">
+                Jednou za 14 dní • bez spamu
+              </span>
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-ink">Odebírejte klidný newsletter</h2>
+              <p class="text-ink/85 mt-2">Krátké tipy pro duševní pohodu a přehled nových bezplatných služeb přímo do vaší schránky.</p>
+
+              <form id="newsletterForm" onsubmit="submitNewsletter(event)" class="mt-6 space-y-4">
+                <div class="flex flex-wrap gap-3 text-sm font-medium text-ink">
+                  <label class="inline-flex items-center gap-2 bg-cream/80 px-3.5 py-2 rounded-full cursor-pointer">
+                    <input type="checkbox" checked class="accent-ink w-4 h-4" /> Tipy pro duševní pohodu
+                  </label>
+                  <label class="inline-flex items-center gap-2 bg-cream/80 px-3.5 py-2 rounded-full cursor-pointer">
+                    <input type="checkbox" class="accent-ink w-4 h-4" /> Nové služby a skupiny
+                  </label>
+                  <label class="inline-flex items-center gap-2 bg-cream/80 px-3.5 py-2 rounded-full cursor-pointer">
+                    <input type="checkbox" class="accent-ink w-4 h-4" /> Jak podpořit blízké
+                  </label>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <input id="nlEmail" type="email" required placeholder="vas@email.cz" class="flex-1 bg-white rounded-full px-5 py-3 text-sm text-ink placeholder:text-inkMuted focus:outline-none" />
+                  <button type="submit" class="pill-btn bg-ink hover:bg-ink/90 text-white font-heading font-bold text-sm px-7 py-3 shrink-0">
+                    Přihlásit se k odběru
+                  </button>
+                </div>
+                <p id="nlMessage" class="text-xs text-ink/80">V tomto prototypu se e-mail nikam skutečně neodesílá ani neukládá.</p>
+              </form>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function openArticle(id) {
+      state.activeArticleId = id;
+      window.location.hash = '#clanky';
+      renderRoute();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeArticle() {
+      state.activeArticleId = null;
+      renderRoute();
+    }
+
+    function setArticleTopic(t) {
+      state.articleTopic = t;
+      renderRoute();
+    }
+
+    function setArticleSearch(q) {
+      state.articleSearch = q;
+      renderRoute();
+    }
+
+    function submitNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('nlEmail')?.value || '';
+      const msg = document.getElementById('nlMessage');
+      if (msg) {
+        msg.textContent = `Děkujeme! E-mail ${email} je v tomto prototypu přihlášen k odběru (nic se skutečně neodesílá).`;
+        msg.className = 'text-sm font-heading font-bold text-ink bg-cream rounded-2xl px-4 py-2.5 inline-block';
+      }
+      e.target.reset();
+      showToast('Přihlášení k newsletteru potvrzeno (ukázka)');
+    }
+
+    /* ------------------------------------------------------------
+       7. HASH ROUTER
+       ------------------------------------------------------------ */
+    function renderRoute() {
+      const root = document.getElementById('appRoot');
+      const rawHash = window.location.hash || '#home';
+      const [route, param] = rawHash.replace(/^#/, '').split('/');
+
+      // Zastavení dechového cvičení při odchodu z krizové stránky
+      if (route !== 'krizove-linky' && state.breathRunning) {
+        clearInterval(state.breathTimer);
+        state.breathRunning = false;
+      }
+
+      if (route === '' || route === 'home') {
+        root.innerHTML = renderHome();
+      } else if (route === 'krizove-linky') {
+        root.innerHTML = renderCrisis();
+      } else if (route === 'najit-sluzbu') {
+        root.innerHTML = renderFindService();
+      } else if (route === 'kategorizace') {
+        root.innerHTML = renderCategories();
+      } else if (route === 'sluzby') {
+        root.innerHTML = renderServices(param);
+      } else if (route === 'pruvodce') {
+        root.innerHTML = renderGuide();
+      } else if (route === 'kontakt') {
+        root.innerHTML = renderContact();
+      } else if (route === 'clanky') {
+        root.innerHTML = renderArticles();
+      } else {
+        root.innerHTML = renderHome();
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      state.activeArticleId = null;
+      renderRoute();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRoute();
+    });
+  </script>
+</body>
+</html>
