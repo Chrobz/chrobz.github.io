@@ -1,1 +1,0 @@
-naruc type shit
